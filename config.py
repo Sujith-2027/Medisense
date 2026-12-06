@@ -5,7 +5,7 @@ load_dotenv()
 
 # ── LLM ──────────────────────────────────────────────
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
-GROQ_MODEL   = "llama-3.1-8b-instant"
+GROQ_MODEL   = "openai/gpt-oss-20b"
 
 # ── RAG ──────────────────────────────────────────────
 CHUNKS_PATH  = "db/chunks.pkl"
