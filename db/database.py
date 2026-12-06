@@ -22,14 +22,26 @@ def init_db():
             )
         """)
         # Add columns if upgrading from old schema
-        try:
-            conn.execute("ALTER TABLE reports ADD COLUMN medical_history TEXT DEFAULT ''")
-        except Exception:
-            pass
-        try:
-            conn.execute("ALTER TABLE reports ADD COLUMN allergies TEXT DEFAULT ''")
-        except Exception:
-            pass
+        existing_columns = {
+            row[1]
+            for row in conn.execute("PRAGMA table_info(reports)").fetchall()
+            }
+
+        if "medical_history" not in existing_columns:
+            conn.execute(
+            "ALTER TABLE reports ADD COLUMN medical_history TEXT DEFAULT ''"
+            )
+
+        if "allergies" not in existing_columns:
+            conn.execute(
+            "ALTER TABLE reports ADD COLUMN allergies TEXT DEFAULT ''"
+            )
+
+        if "pdf_data" not in existing_columns:
+            conn.execute(
+            "ALTER TABLE reports ADD COLUMN pdf_data BLOB"
+            )
+
         conn.commit()
 
 def save_report(report_id: str, name: str, symptoms: str, severity: str,
