@@ -1,95 +1,106 @@
-MediSense 🩺
-> RAG-Powered AI Medical Assistant for Context-Aware Symptom Analysis
-![Python](https://img.shields.io/badge/Python-3.10-blue?style=flat-square&logo=python)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.x-009688?style=flat-square&logo=fastapi)
-![RAG](https://img.shields.io/badge/RAG-FAISS-orange?style=flat-square)
-![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite)
-![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
-> ⚠️ **Medical disclaimer:** MediSense is an educational project. It does not provide medical advice, diagnosis or treatment. Always consult a qualified doctor.
-Live demo: https://medisense-emw4.onrender.com
-(Hosted on Render's free tier, so the first load may take about a minute while it wakes up.)
+<div align="center">
+🩺 MediSense
+RAG-Powered AI Medical Assistant
+Context-aware symptom analysis • Multi-turn chat • Built-in safety layer
+![Python](https://img.shields.io/badge/Python-3.10-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![FAISS](https://img.shields.io/badge/FAISS-RAG-FF6F00?style=for-the-badge)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)
+🌐 Live Demo • ✨ Features • 🧠 How It Works • 🚀 Quick Start • 📸 Screenshots
+</div>
 ---
-What is MediSense?
-MediSense is an AI medical assistant that uses Retrieval-Augmented Generation (RAG) to analyse symptoms in context and hold multi-turn conversations. A safety filtering layer checks every query so that responses stay responsible and accurate.
+> [!WARNING]
+> **⚕️ Medical disclaimer:** MediSense is an educational project. It does **not** provide medical advice, diagnosis or treatment. Always consult a qualified doctor.
+> [!NOTE]
+> **⏳ Live demo tip:** Hosted on Render's free tier, so the first load may take about a minute to wake up.
 ---
-Features
-Symptom Analysis — Context-aware responses grounded in retrieved documents instead of the model's memory alone
-Multi-turn Conversations — Follow-up questions that remember earlier messages
-Safety Filtering Layer — Screens user queries and responses for unsafe medical guidance (TODO: add one line on what it blocks, e.g. dosage or diagnosis requests)
-Modular Backend Routes — Separate routes for symptom intake, follow-up dialogue and health monitoring
-Structured Database — SQLite storage for sessions and records (TODO: confirm what is stored)
-Web Interface — Simple HTML/CSS front end
+📌 At a Glance
+	
+🎯 Goal	Give safe, context-aware symptom guidance using RAG
+🧠 Core idea	Retrieve trusted context first, then generate the answer
+🛡️ Safety	Every query passes through a filtering layer
+💬 Chat	Multi-turn, follow-up aware
+🌐 Status	Deployed on Render
 ---
-Tech Stack
+✨ Features
+	Feature	What it does
+🔍	Symptom Analysis	Answers grounded in retrieved documents
+💬	Multi-turn Chat	Remembers earlier messages for follow-ups
+🛡️	Safety Filter	Screens unsafe medical requests (TODO: e.g. dosage, diagnosis)
+🧩	Modular Routes	Separate routes for intake, follow-up and health monitoring
+🗄️	SQLite Storage	Structured records (TODO: confirm what is stored)
+🖥️	Web UI	Simple HTML/CSS interface
+---
+🧰 Tech Stack
 Layer	Technology
-Backend	Python, FastAPI
-Retrieval	FAISS vector store (TODO: embedding model)
-LLM	TODO: provider and model (e.g. OpenAI)
-Database	SQLite
-Frontend	HTML, CSS
-Deployment	Render
+⚡ Backend	Python, FastAPI
+🔎 Retrieval	FAISS (TODO: embedding model)
+🤖 LLM	TODO: provider and model
+🗄️ Database	SQLite
+🎨 Frontend	HTML, CSS
+☁️ Deployment	Render
 ---
-Project Structure
+🧠 How It Works
+```mermaid
+flowchart LR
+    A["🧑 User describes symptoms"] --> B["🛡️ Safety filter"]
+    B --> C["🔎 FAISS retrieves context"]
+    C --> D["🤖 LLM generates answer"]
+    D --> E["💬 Follow-up questions"]
+    E --> F[("🗄️ SQLite session")]
 ```
-Medisense/
-├── TODO: main.py          # FastAPI application entry point
-├── TODO: routes/          # Symptom intake, follow-up, health monitoring
-├── TODO: safety.py        # Safety filtering layer
-├── TODO: data/            # Knowledge base documents
-├── TODO: index/           # FAISS index
-├── templates/ or static/  # HTML/CSS
-└── requirements.txt       # Python dependencies
-```
-(Replace the TODO lines with your real file names.)
 ---
-Installation & Setup
-1. Clone the repository
+🚀 Quick Start
+1️⃣ Clone
 ```bash
 git clone https://github.com/Sujith-2027/Medisense.git
 cd Medisense
 ```
-2. Install dependencies
+2️⃣ Install
 ```bash
 pip install -r requirements.txt
 ```
-3. Set your API key
-Create a `.env` file (never commit it):
+3️⃣ Add your API key — create a `.env` file (never commit it)
 ```
 OPENAI_API_KEY=your_key_here
 ```
-(TODO: change the variable name if you use a different provider.)
-4. Run the app
+> TODO: change the variable name if you use another provider.
+4️⃣ Run
 ```bash
 uvicorn main:app --reload
 ```
-(TODO: adjust `main:app` to your real module name.)
-Visit `http://localhost:8000` — interactive API docs are at `http://localhost:8000/docs`.
+> TODO: replace `main:app` with your real module.
+🌍 App: `http://localhost:8000`  •  📚 API docs: `http://localhost:8000/docs`
 ---
-How It Works
+<details>
+<summary>📁 <b>Project Structure</b> (click to expand)</summary>
 ```
-User describes symptoms
-        ↓
-Safety filter checks the query
-        ↓
-FAISS retrieves relevant medical context
-        ↓
-LLM generates a grounded answer
-        ↓
-Follow-up questions continue the same conversation
-        ↓
-Session saved in SQLite
+Medisense/
+├── TODO: main.py        # FastAPI entry point
+├── TODO: routes/        # Intake, follow-up, monitoring
+├── TODO: safety.py      # Safety filtering layer
+├── TODO: data/          # Knowledge base documents
+├── TODO: index/         # FAISS index
+├── static/ or templates/
+└── requirements.txt
 ```
+</details>
 ---
-Screenshots
-(TODO: add 2–3 screenshots in a `docs/` folder)
-![Chat](docs/chat.png)
+📸 Screenshots
+💬 Chat	🩺 Symptom Result
+![Chat](docs/chat.png)	![Result](docs/result.png)
+> TODO: add images to a `docs/` folder.
 ---
-Limitations
-Not a substitute for professional medical advice
-Answers depend on the quality of the knowledge base
-TODO: add any other limits you know of
+⚠️ Limitations
+Limit	Detail
+🚫 Not medical advice	For learning and demo only
+📚 Knowledge base	Answers are only as good as the documents indexed
+TODO	Add any others you know of
 ---
-Author
-Sujith Thevar — GitHub | LinkedIn
----
-Built by Sujith Thevar — MediSense © 2026
+👨‍💻 Author
+Sujith Thevar
+![GitHub](https://img.shields.io/badge/GitHub-Sujith--2027-181717?style=flat-square&logo=github) ![LinkedIn](https://img.shields.io/badge/LinkedIn-sujith--thevar-0A66C2?style=flat-square&logo=linkedin)
+<div align="center">
+⭐ If you found this useful, consider starring the repo! ⭐
+</div>
